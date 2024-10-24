@@ -6,13 +6,58 @@
 * Docker
 * Um cluster de servico ECS ou EKS
 
-2 - Uso do repositório:
-
-3 - Clone do repositório via git.
+2 - Clone do repositório via git.
 
 * Para clonar o repositório, crie uma pasta no seu SO e execute o comando no terminal a partir da pasta que você criou.
 Copie a URL do endereço do repositório na aba code e Utilize o exemplo abaixo:
 Digite: <pre><code>git clone https://github.com/gudesantana/<nome_do_repositorio>.git</code></pre>
+
+3 - Dependências do Node.js
+* Para instalação das dependências do node.js execure o comando abaixo:
+<pre><code>npm install axios mysql2 express cors</code></pre>
+
+4 - Criação do container
+* Para criação do container da aplicação backend, execute o comando abaixo para criação do container
+<pre><code>docker build -t llabs-appbackend-v1 .</code></pre>
+O nome do container é sugerido. Esteja livre para utilizar seu padrão.
+
+5 - Execução do container 
+* Execute o container na porta 3000 para testes e validação da aplicação. 
+<pre><code>docker run -d -p 3000:3000 --name llabs-appbackend-v1 llabs-appbackend-v1</code></pre>
+
+6 - Acesso ao Banco de dados
+O Banco de dados foi criado no RDS em base MySql
+A aplicação backend esta configurada para acessar o banco localmente. A aplicação frontend não tem acesso ao banco, tendo acesso somente a aplicação backend pelas seguintes subnets internas:
+<pre><code>
+10.60.1.0/24
+10.60.3.0/24
+</code></pre>
+
+a URL do banco de chamada do banco é 
+<pre><code>llabsdb.good.tec.br</code></pre>
+ou internamente como:
+<pre><code>llabsdb.good.tec.br</code></pre>
+llabsdbmsqlv1.cj0iow28m1f5.us-east-1.rds.amazonaws.com
+
+Dados do banco de dados:
+<pre><code>
+host: '10.60.3.211'
+user: 'admin'
+database: 'llabsrdspgdbapps'
+password: 'xxxx'
+port: 3306
+</code></pre>
+Para Password, Favor entrar em contato.
+
+'http://apiadvisor.climatempo.com.br/api/v1/anl/synoptic/locale/BR?token=a9924e0beef6657eee918a5504e0cb6f';
+
+
+
+
+
+
+
+
 
 * Execute o comando no seu terminal.
 <pre><code>git pull</code></pre>
