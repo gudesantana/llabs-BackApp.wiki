@@ -1,10 +1,10 @@
-**Deploy aplicação - Bem-vindo ao wiki da aplicacao de exemplo do clima tempo**
+**Deploy aplicação - Bem-vindo ao wiki da aplicação de exemplo do clima tempo**
 
 
 1 - Pré-requisito 
 * Uma conta AWS.
 * Docker
-* Um cluster de servico ECS ou EKS
+* Um cluster de serviço ECS ou EKS
 
 2 - Clone do repositório via git.
 
@@ -13,7 +13,7 @@ Copie a URL do endereço do repositório na aba code e Utilize o exemplo abaixo:
 Digite: <pre><code>git clone https://github.com/gudesantana/<nome_do_repositorio>.git</code></pre>
 
 3 - Dependências do Node.js
-* Para instalação das dependências do node.js execure o comando abaixo:
+* Para instalação das dependências do node.js execute o comando abaixo:
 <pre><code>npm install axios mysql2 express cors</code></pre>
 
 4 - Criação do container
@@ -49,49 +49,49 @@ port: 3306
 </code></pre>
 Para Password, Favor entrar em contato.
 6 - Endereço da API
-* A api é gratuita e tem limite de 300 acessos diarios. Deve ter esse acesso bem reservado para os testes senao eles falharão:
+* A api é gratuita e tem limite de 300 acessos diários. Deve ter esse acesso bem reservado para os testes senão eles falharão:
 
 * segue a url da api:
 <pre><code>http://apiadvisor.climatempo.com.br/api/v1/anl/synoptic/locale/BR?<token=seutoken></code></pre>
 
-* Caso não tenha o token adiquira uma pelo endereco da api no site clima tempo
+* Caso não tenha o token adquira uma pelo endereço da api no site clima tempo
 <pre><code>http://apiadvisor.climatempo.com.br</code></pre>
 
 * Efetue login com um e-mail valido no site.
   Crie um novo projeto.
-  Será entregue uma novo token de acesso para uso na api. Complete a URL acima com o novo token.
-Edite a aplicação no arquivo app.js e recrie o container logo apos repetindo os passos de 3 a 5.
+  Será entregue um novo token de acesso para uso na api. Complete a URL acima com o novo token.
+Edite a aplicação no arquivo app.js e recrie o container logo após repetindo os passos de 3 a 5.
 
-Obs: Essa aplicação acessa uma api do site clima tempo que é gratuita e tem um limite de requisicoes diarias.
-Caso as requisiçoes passe de 300 acessos diarios, teremos que esperar pelo proximo dia e apresentará esse erro:
-Acesso aaplicação de frontend
+Obs: Essa aplicação acessa uma api do site clima tempo que é gratuita e tem um limite de requisições diárias.
+Caso as requisições passe de 300 acessos diários, teremos que esperar pelo próximo dia e apresentará esse erro:
+Acesso a aplicação de frontend
 <img width="261" alt="image" src="https://github.com/user-attachments/assets/3e5c0c9f-97fb-41cc-8e42-b43c73395cde">
 
-Acesso aaplicação de backend
+Acesso a aplicação de backend
 <img width="133" alt="image" src="https://github.com/user-attachments/assets/e63d59f7-a0b4-4fa5-a1b0-0cbf94ac9de3">
 
-Caso aconteça. favor entrar em contato para redirecionarmos um novo container com nova key de acesso.
+Caso aconteça, favor entrar em contato para redirecionarmos um novo container com nova key de acesso.
 
 7 - Push do container para o ECR na AWS
-* Primeiramente efetue o login no container apartir da maquina que irá efetuar o push.
+* Efetue Primeiramente o login no container apartir da máquina que irá efetuar o push.
 Execute o comando 
 
 <pre><code>
 aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 816069124394.dkr.ecr.us-east-1.amazonaws.com
 </code></pre>
 
-* Crie o tag do container permitindo seu push ao repositorio.
+* Crie o tag do container permitindo seu push ao repositório.
 <pre><code>
 docker tag llabs-appback-v1 816069124394.dkr.ecr.us-east-1.amazonaws.com/ecr-llabs-appback-prd:llabs-appback-v1
 </code></pre>
 
-* Efetue o push do container no repositorio ECR da AWS
+* Efetue o push do container no repositório ECR da AWS
 <pre><code>
 docker push 816069124394.dkr.ecr.us-east-1.amazonaws.com/ecr-llabs-appback-prd:llabs-appback-v1
 </code></pre>
 
-8 - Acesso a aplicação.
-a aplicaçao backend e frontend podem ser acessada apos a disponibilização do cluster de ECS é:
+8 - Acesso à aplicação.
+a aplicação backend e frontend podem ser acessada após a disponibilização do cluster de ECS é:
 
 * Frontend
 <pre><code>
@@ -111,13 +111,13 @@ ou
 loadbalance do cluster ECS.
 </code></pre>
 
-* Para criação de novos clusters, alterar as seguintes variaveis nos arquivos tfvars. alterar a seguinte linha copiando os valores do URI do container no repositorio respectivo no ECR.
+* Para criação de novos clusters, alterar as seguintes variáveis nos arquivos tfvars. Alterar a seguinte linha copiando os valores do URI do container no repositório respectivo no ECR.
 
 <pre><code>
 app_image = 816069124394.dkr.ecr.us-east-1.amazonaws.com/ecr-llabs-appback-prd:llabs-backapp-v1
 </code></pre>
 
-* Apos o push do container executar os seguintes comandos no terraform
+* Após o push do container executar os seguintes comandos no terraform
 
 <pre><code>
 Terraform workspace list
@@ -137,12 +137,12 @@ terraform apply -var-file="llabs-prd-appback.tfvars" <workspace do projeto>
 </code></pre>
 Digite yes para aceitar as mudanças.
 
-* Seu cluster ECS com sua aplicação já deverá estar disponivel para uso.
-podendo ser validada pelo endereço clima.good.tec.br:3000
+* Seu cluster ECS com sua aplicação já deverá estar disponível para uso.
+Podendo ser validada pelo endereço clima.good.tec.br:3000
 
-* A aplicaçao esta configurada para receber acesso apenas do frontend.
+* A aplicação esta configurada para receber acesso apenas do frontend.
 Caso queira acessar para testes crie um security group com seu ip local ou seguimento para testes:
-caso queira alterar no terraform, altere o seguinte arquivo em modules/ecs-fargate/security.tf com as seguintes linhas e cole o comando apartir da linha 27. segue:
+caso queira alterar no terraform, altere o seguinte arquivo em modules/ecs-fargate/security.tf com as seguintes linhas e cole o comando a partir da linha 27. segue:
 <pre><code>
 ingress {
     protocol    = "tcp"
@@ -158,5 +158,3 @@ Se você chegou até aqui, todos os passos foram configurados e recursos impleme
 Vamos para o próximo repositório para criação da conta HML e posteriormente a parametrização das contas de PRD e HML.
 
 Abraço. Be Good! :)
-
-
